@@ -1,0 +1,13 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": { "cache": false, "outputs": [] },
+    "dev": {
+      "passThroughEnv": [
+        "DISPLAY", "XAUTHORITY", "DBUS_SESSION_BUS_ADDRESS", "XDG_RUNTIME_DIR",
+        "XDG_CONFIG_HOME", "VK_DRIVER_FILES", "GPUI_DEVICE_ID",
+        "IOL_MCP_HTTP_KEY_FILE", "IOL_MCP_FAVORITES_KEY_FILE", "IOL_MCP_PURCHASES_KEY_FILE", "IOL_API_ACCESS_TOKEN_FILE", "IOL_API_ACCESS_TOKEN"
+      ]
+    }
+  }
+}

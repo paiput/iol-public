@@ -1,0 +1,116 @@
+.workspace:has(.auth-stage) {
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 44% 60% at 74% 50%, rgb(150 150 255 / .5), transparent),
+    linear-gradient(110deg, var(--surface) 20%, var(--canvas));
+}
+.workspace:has(.auth-stage) > header { border: 0; }
+.workspace:has(.auth-stage) .bar,
+.workspace-main:has(.auth-stage) { width: min(86%, 1200px); max-width: none; }
+.workspace:has(.auth-stage) .bar { min-height: clamp(80px, 12svh, 112px); }
+.workspace:has(.auth-stage) .brand img { width: 104px; }
+.workspace-main:has(.auth-stage) {
+  display: grid;
+  align-content: center;
+  padding: 24px 0 clamp(80px, 12svh, 112px);
+}
+.auth-stage {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 44%) minmax(0, 1fr);
+  align-items: center;
+}
+.auth-stage + .feedback:empty { display: none; }
+.auth { width: min(100%, 420px); position: relative; z-index: 1; }
+.workspace .auth h1 { margin: 0 0 28px; font-size: clamp(36px, 4vw, 56px); }
+.workspace .auth-entry h1 {
+  font-size: clamp(42px, 5.3vw, 76px);
+  line-height: 1;
+  margin-bottom: 36px;
+  width: max-content;
+}
+.auth-entry h1 span { color: var(--primary); }
+.workspace .auth :is(.cta,.secondary) {
+  width: 100%;
+  min-height: 52px;
+  border-radius: var(--round);
+  gap: 16px;
+  font-weight: 600;
+}
+.workspace .auth .cta:hover { background: var(--hover); }
+.workspace .auth-entry .cta { font-size: 18px; min-height: 56px; }
+.workspace .auth-entry form { margin: 0 0 12px; }
+.auth .auth-text-link {
+  width: 100%;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 500;
+}
+.auth .auth-text-link:hover { text-decoration: underline; }
+.auth .auth-back { width: fit-content; margin-bottom: 12px; font-size: 15px; }
+.workspace .auth-methods [role="status"]:empty { display: none; }
+.workspace .auth [role="alert"] { color: #c62828; }
+.workspace .auth-methods details { margin: 0 0 8px; }
+.workspace .auth-methods summary { min-height: 44px; padding: 10px 0; font-weight: 500; }
+.workspace .auth-methods label { gap: 6px; }
+.workspace .auth-methods input { border-radius: var(--radius); min-height: 48px; font-size: 16px; }
+.workspace .auth-methods .secondary { border-color: currentColor; }
+.workspace .auth-methods button:disabled { cursor: wait; opacity: .65; }
+.workspace #password-hint { margin: -8px 0 16px; font-size: 14px; }
+.auth-art {
+  position: relative;
+  justify-self: end;
+  width: min(94%, 68svh, 620px);
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.auth-art::before {
+  content: '';
+  position: absolute;
+  inset: 87% 22% 3%;
+  background: radial-gradient(ellipse closest-side, rgb(30 0 105 / .22), transparent);
+  filter: blur(8px);
+}
+.auth-art img { position: absolute; }
+.auth-tori { width: 69%; top: 12%; left: 16%; }
+.auth-coin { width: 19%; top: 64%; left: 1%; rotate: -12deg; }
+.auth-rise { width: 24%; top: 11%; right: 1%; rotate: -8deg; }
+.auth-star { width: 8%; top: 22%; left: 3%; rotate: -20deg; }
+.orbit {
+  position: absolute;
+  inset: 22% -5%;
+  border: 1px solid rgb(93 81 252 / .25);
+  border-radius: 50%;
+  rotate: -26deg;
+}
+.orbit + .orbit { inset: 16% 0; rotate: 30deg; border-color: var(--surface); }
+.orbit::before, .orbit::after {
+  position: absolute;
+  content: '';
+  width: 10px;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 0;
+  translate: -50% -50%;
+  background: var(--lavender);
+  border-radius: 50%;
+}
+.orbit::after { left: 100%; background: var(--surface); }
+@media (max-width: 767px) {
+  .workspace:has(.auth-stage) {
+    background: radial-gradient(ellipse 78% 40% at 56% 30%, rgb(150 150 255 / .55), transparent), var(--canvas);
+  }
+  .workspace:has(.auth-stage) .bar, .workspace-main:has(.auth-stage) { width: min(100% - 40px, 440px); }
+  .workspace:has(.auth-stage) .bar { min-height: 72px; }
+  .workspace:has(.auth-stage) .brand img { width: 76px; }
+  .auth-stage { grid-template-columns: minmax(0, 1fr); gap: 24px; justify-items: center; }
+  .auth-art { grid-row: 1; width: min(88%, 38svh); justify-self: center; }
+  .auth-methods + .auth-art { display: none; }
+  .workspace .auth-entry h1 { font-size: clamp(34px, 10.4vw, 48px); width: auto; text-align: center; margin-bottom: 24px; }
+  .workspace-main:has(.auth-methods) { align-content: start; padding-top: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .auth-stage { animation: iol-appear .25s ease-out; }
+  .auth-entry .cta svg { transition: transform .2s; }
+  .auth-entry .cta:hover svg { transform: translate(2px,-2px); }
+}

@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Instalá IOL Insights</title>
+    <meta name="description" content="Instalá la extensión IOL Insights en Chrome, Brave o Edge en unos 2 minutos." />
+    <link rel="icon" href="/extension/icon.png" />
+    <style>
+      @font-face {
+        font-family: Barlow;
+        src: url("/fonts/barlow-400.woff2") format("woff2");
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: Barlow;
+        src: url("/fonts/barlow-500.woff2") format("woff2");
+        font-weight: 500;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: Barlow;
+        src: url("/fonts/barlow-600.woff2") format("woff2");
+        font-weight: 600;
+        font-display: swap;
+      }
+
+      :root {
+        --action-primary: #2309d6;
+        --action-hover: #5d51fc;
+        --action-pressed: #1e0069;
+        --background-default: #ffffff;
+        --background-subtle: #f4f4ff;
+        --text-primary: #070542;
+        --text-secondary: #606060;
+        --text-inverse: #ffffff;
+        --warning: #946000;
+        --border-light: #ddddeb;
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-3: 12px;
+        --space-4: 16px;
+        --space-5: 24px;
+        --space-6: 32px;
+        --space-7: 48px;
+        --radius-sm: 6px;
+        --radius-md: 10px;
+        --radius-full: 999px;
+        --font-family: "Barlow", sans-serif;
+        --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--background-subtle);
+        color: var(--text-primary);
+        font-family: var(--font-family);
+        font-size: 16px;
+        line-height: 1.6;
+      }
+
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: var(--space-6) var(--space-4) var(--space-7);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        margin-bottom: var(--space-5);
+        font-size: 19px;
+        font-weight: 500;
+      }
+
+      .brand img {
+        border-radius: var(--radius-sm);
+      }
+
+      h1 {
+        margin: 0 0 var(--space-3);
+        font-size: 38px;
+        font-weight: 600;
+        line-height: 1.1;
+      }
+
+      .lead {
+        margin: 0 0 var(--space-6);
+        color: var(--text-secondary);
+        font-size: 19px;
+        line-height: 1.5;
+      }
+
+      .notice {
+        margin: 0 0 var(--space-5);
+        padding: var(--space-4);
+        border: 1px solid var(--warning);
+        border-left-width: var(--space-1);
+        border-radius: var(--radius-sm);
+        background: var(--background-default);
+      }
+
+      .notice strong {
+        color: var(--warning);
+      }
+
+      .steps {
+        display: grid;
+        gap: var(--space-4);
+        margin: 0 0 var(--space-7);
+        padding: 0;
+        list-style: none;
+        counter-reset: step;
+      }
+
+      .step {
+        position: relative;
+        padding: var(--space-4) var(--space-4) var(--space-4) 64px;
+        border: 1px solid var(--border-light);
+        border-radius: var(--radius-md);
+        background: var(--background-default);
+        counter-increment: step;
+      }
+
+      .step::before {
+        content: counter(step);
+        position: absolute;
+        top: var(--space-4);
+        left: var(--space-4);
+        display: grid;
+        place-items: center;
+        width: 32px;
+        height: 32px;
+        border-radius: var(--radius-full);
+        background: var(--action-primary);
+        color: var(--text-inverse);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .step h2 {
+        margin: var(--space-1) 0 var(--space-2);
+        font-size: 19px;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      .step p {
+        margin: 0 0 var(--space-2);
+      }
+
+      .step p:last-child {
+        margin-bottom: 0;
+      }
+
+      .hint {
+        color: var(--text-secondary);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      code {
+        padding: 2px 6px;
+        border-radius: var(--radius-sm);
+        background: var(--background-subtle);
+        font-family: var(--font-mono);
+        font-size: 0.9em;
+        white-space: nowrap;
+      }
+
+      a {
+        color: var(--action-primary);
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        min-height: 48px;
+        padding: 0 var(--space-5);
+        border: 1px solid var(--action-primary);
+        border-radius: var(--radius-sm);
+        background: var(--action-primary);
+        color: var(--text-inverse);
+        font: inherit;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .button:hover {
+        border-color: var(--action-hover);
+        background: var(--action-hover);
+      }
+
+      .button:active {
+        border-color: var(--action-pressed);
+        background: var(--action-pressed);
+      }
+
+      .button--secondary {
+        min-height: 44px;
+        padding: 0 var(--space-4);
+        background: transparent;
+        color: var(--action-primary);
+      }
+
+      .button--secondary:hover {
+        border-color: var(--action-primary);
+        background: var(--background-subtle);
+      }
+
+      .button--secondary:active {
+        background: var(--border-light);
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--action-primary);
+        outline-offset: 2px;
+      }
+
+      .button svg {
+        width: 20px;
+        height: 20px;
+        flex: none;
+      }
+
+      .download {
+        display: flex;
+        width: fit-content;
+        margin-block: var(--space-3);
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+
+      @media (max-width: 400px) {
+        .step {
+          padding-left: 56px;
+        }
+
+        .step::before {
+          left: var(--space-3);
+        }
+      }
+
+      .address {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-3);
+        margin: var(--space-3) 0 var(--space-2);
+      }
+
+      .address code {
+        padding: var(--space-2) clamp(4px, 2vw, 12px);
+        font-size: clamp(14px, 4vw, 16px);
+        user-select: all;
+      }
+
+      .copy-status:empty {
+        display: none;
+      }
+
+      .help h2 {
+        margin: 0 0 var(--space-3);
+        font-size: 26px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      details {
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      summary {
+        padding: var(--space-3) 0;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      details p {
+        margin: 0 0 var(--space-4);
+      }
+
+      @media (min-width: 768px) {
+        main {
+          padding-top: var(--space-7);
+        }
+
+        .step {
+          padding: var(--space-5) var(--space-5) var(--space-5) 72px;
+        }
+
+        .step::before {
+          top: var(--space-5);
+          left: var(--space-5);
+        }
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .button {
+          transition:
+            background-color 120ms cubic-bezier(0.4, 0, 1, 1),
+            border-color 120ms cubic-bezier(0.4, 0, 1, 1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <img src="/extension/icon.png" width="40" height="40" alt="" />
+        IOL Insights
+      </div>
+
+      <h1>Instalá IOL Insights</h1>
+      <p class="lead">
+        Resalta las acciones y los CEDEARs que aparecen en las notas que leés y, con un clic, te muestra su
+        cotización y noticias relacionadas. Instalarla lleva unos 2 minutos.
+      </p>
+
+      <p class="notice" data-unsupported-browser hidden>
+        <strong>Este navegador no es compatible.</strong> Abrí esta página en Chrome, Brave o Edge desde una
+        computadora. La extensión no funciona en Safari, Firefox ni en el celular.
+      </p>
+
+      <ol class="steps">
+        <li class="step">
+          <h2>Descargá la extensión</h2>
+          <a class="button download" href="/extension/iol-insights.zip" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 15V3" />
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <path d="m7 10 5 5 5-5" />
+            </svg>
+            Descargar extensión (.zip)
+          </a>
+          <p class="hint">Versión {{VERSION}} · Para Chrome, Brave y Edge de escritorio.</p>
+        </li>
+
+        <li class="step">
+          <h2>Descomprimí el archivo</h2>
+          <p>
+            En Mac, hacé doble clic en el archivo descargado. En Windows, hacé clic derecho sobre el archivo y
+            elegí <strong>Extraer todo</strong>.
+          </p>
+          <p class="hint">
+            Se crea la carpeta <code>iol-insights</code>. Dejala en un lugar fijo, como Documentos: el navegador
+            la usa desde ahí y, si la borrás, la extensión deja de funcionar.
+          </p>
+        </li>
+
+        <li class="step">
+          <h2>Abrí la página de extensiones</h2>
+          <p>Copiá esta dirección y pegala en la barra de direcciones del navegador:</p>
+          <div class="address">
+            <code>chrome://extensions</code>
+            <button class="button button--secondary" type="button" data-copy-address>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+              <span data-copy-label>Copiar</span>
+            </button>
+          </div>
+          <p class="hint copy-status" data-copy-status aria-live="polite"></p>
+          <p class="hint">Funciona también en Brave y Edge. Por seguridad, ningún navegador deja abrirla desde un enlace.</p>
+        </li>
+
+        <li class="step">
+          <h2>Activá el Modo de desarrollador</h2>
+          <p>
+            Es el interruptor <strong>Modo de desarrollador</strong> (<em>Developer mode</em>), arriba a la
+            derecha. En Edge está en el panel de la izquierda.
+          </p>
+        </li>
+
+        <li class="step">
+          <h2>Cargá la carpeta</h2>
+          <p>
+            Hacé clic en <strong>Cargar extensión sin empaquetar</strong> y elegí la carpeta
+            <code>iol-insights</code>. Aparece la tarjeta de IOL Insights.
+          </p>
+          <p class="hint">Según el idioma del navegador, el botón puede decir <em>Cargar descomprimida</em> o <em>Load unpacked</em>.</p>
+        </li>
+
+        <li class="step">
+          <h2>Activala en una nota</h2>
+          <p>
+            Entrá a una nota de economía, por ejemplo en
+            <a href="https://www.ambito.com/finanzas" target="_blank" rel="noopener">Ámbito</a> o
+            <a href="https://www.infobae.com/economia/" target="_blank" rel="noopener">Infobae</a>. Tocá el ícono
+            de pieza de rompecabezas, a la derecha de la barra de direcciones, elegí <strong>IOL Insights</strong> y
+            tocá <strong>Permitir</strong>.
+          </p>
+          <p>Las acciones y los CEDEARs se subrayan en violeta. Hacé clic en uno para ver su cotización y noticias.</p>
+          <p class="hint">
+            Para tenerla siempre a mano, fijala con el pin que aparece junto a su nombre en ese menú. El permiso
+            se pide una vez por sitio.
+          </p>
+        </li>
+      </ol>
+
+      <section class="help" aria-labelledby="help-title">
+        <h2 id="help-title">¿Algo no funciona?</h2>
+
+        <details>
+          <summary>No veo el botón para cargar la extensión</summary>
+          <p>Activá el Modo de desarrollador (paso 4). Al hacerlo, el botón aparece arriba a la izquierda.</p>
+        </details>
+
+        <details>
+          <summary>Aparece un error sobre el manifiesto</summary>
+          <p>
+            Elegiste otra carpeta. Elegí <code>iol-insights</code>, la que tiene adentro el archivo
+            <code>manifest.json</code>. En Windows, primero extraé el zip: no alcanza con abrirlo con doble clic.
+          </p>
+        </details>
+
+        <details>
+          <summary>No se subraya nada</summary>
+          <p>
+            Revisá que hayas tocado <strong>Permitir</strong> en ese sitio (paso 6) y recargá la página. Si la nota
+            no menciona acciones ni CEDEARs, no hay nada para resaltar.
+          </p>
+        </details>
+
+        <details>
+          <summary>No carga la cotización</summary>
+          <p>La extensión no pudo conectarse con nuestro servidor. Revisá tu conexión y probá de nuevo en unos minutos.</p>
+        </details>
+
+        <details>
+          <summary>¿Cómo la actualizo?</summary>
+          <p>
+            Las actualizaciones son manuales. Descargá el ZIP nuevo, reemplazá el contenido de la misma carpeta y
+            tocá <strong>Recargar</strong> en la tarjeta de IOL Insights en <code>chrome://extensions</code>.
+            Después, recargá las pestañas donde la usás.
+          </p>
+        </details>
+
+        <details>
+          <summary>¿Cómo la desinstalo?</summary>
+          <p>
+            En <code>chrome://extensions</code>, tocá <strong>Quitar</strong> en la tarjeta de IOL Insights. Después
+            podés borrar la carpeta <code>iol-insights</code>.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <script>
+      const EXTENSIONS_ADDRESS = "chrome://extensions";
+      const COPIED_LABEL_DURATION_MS = 2000;
+
+      const copyButton = document.querySelector("[data-copy-address]");
+      const copyLabel = document.querySelector("[data-copy-label]");
+      const copyStatus = document.querySelector("[data-copy-status]");
+
+      copyButton.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(EXTENSIONS_ADDRESS);
+          copyLabel.textContent = "Copiada";
+          copyStatus.textContent = "Dirección copiada. Pegala en la barra de direcciones.";
+          setTimeout(() => {
+            copyLabel.textContent = "Copiar";
+          }, COPIED_LABEL_DURATION_MS);
+        } catch {
+          copyStatus.textContent = "No pudimos copiarla. Seleccioná la dirección y copiala a mano.";
+        }
+      });
+
+      const browserBrands = navigator.userAgentData?.brands ?? [];
+      const isChromiumBrowser = browserBrands.some(({ brand }) => brand === "Chromium") || /Chrome\//.test(navigator.userAgent);
+      const isMobileDevice = navigator.userAgentData?.mobile ?? /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+      if (!isChromiumBrowser || isMobileDevice) {
+        document.querySelector("[data-unsupported-browser]").hidden = false;
+      }
+    </script>
+  </body>
+</html>

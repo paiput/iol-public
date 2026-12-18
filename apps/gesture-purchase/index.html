@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Compra con gestos · Demo IOL</title>
+    <script type="module" src="/src/demo.ts"></script>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <strong>IOL <span>Laboratorio</span></strong>
+        <label><input type="checkbox" id="session" checked /> Sesión simulada</label>
+      </div>
+    </header>
+    <main class="container">
+      <p class="eyebrow">Demo interactiva · Datos ficticios</p>
+      <h1>Compra con gestos</h1>
+      <p>Elegí un instrumento y tocá la mascota para abrir la cámara.</p>
+      <article>
+        <div class="tabs" role="group" aria-label="Elegí un instrumento"></div>
+        <section>
+          <div>
+            <p class="eyebrow" id="category"></p>
+            <h2 id="symbol"></h2>
+            <p id="name"></p>
+          </div>
+          <div class="price">
+            <p class="small" id="basis"></p>
+            <strong id="price"></strong>
+          </div>
+        </section>
+        <footer>
+          <p class="small" role="status" id="status"></p>
+          <button id="mascot" class="primary">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 8V5M4 17H2v4h2m24-4h2v4h-2"/>
+              <rect x="4" y="8" width="24" height="19" rx="8"/>
+              <path d="M11 15v3m10-3v3m-8 3q3 3 6 0"/>
+              <circle cx="16" cy="4" r="2"/>
+            </svg>
+            Comprar con gestos
+          </button>
+        </footer>
+      </article>
+      <p class="small">Esta simulación no envía órdenes ni usa tu cuenta real.</p>
+    </main>
+  </body>
+</html>

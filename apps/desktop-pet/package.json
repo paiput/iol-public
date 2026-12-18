@@ -1,0 +1,17 @@
+{
+  "name": "@iol/desktop-pet",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "pnpm --filter @iol/crypto-mcp build && ./start.sh",
+    "start": "./start.sh",
+    "build": "cargo build",
+    "lint": "cargo fmt --check && cargo clippy --all-targets -- -D warnings",
+    "test": "cargo test && node --test src/gestures.test.mjs",
+    "typecheck": "cargo check --all-targets"
+  },
+  "dependencies": {
+    "@iol/crypto-mcp": "workspace:*",
+    "@iol/gesture-purchase": "workspace:*"
+  }
+}

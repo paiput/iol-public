@@ -1,0 +1,85 @@
+name: Release IOL Insights
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/extension-release.yml
+      - apps/extension/**
+      - packages/api-contracts/**
+      - packages/tickers/**
+      - package.json
+      - pnpm-lock.yaml
+      - pnpm-workspace.yaml
+      - tsconfig.base.json
+      - '!**/*.md'
+  workflow_dispatch:
+
+concurrency:
+  group: extension-release
+  queue: max
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      WXT_API_BASE_URL: https://iol-api.vercel.app
+      VERSION: 0.1.${{ github.run_number }}
+      ARCHIVE: iol-insights-chrome.zip
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - run: pnpm install --frozen-lockfile
+      - name: Check extension and workspace dependencies
+        run: |
+          pnpm --filter @iol/extension... run lint
+          pnpm --filter @iol/extension... run typecheck
+          pnpm --filter @iol/tickers build
+          pnpm --filter @iol/extension... run test
+      - name: Package Chrome extension
+        run: |
+          pnpm --dir apps/extension pkg set version="$VERSION"
+          pnpm --filter @iol/extension zip
+          mv apps/extension/.output/*-"$VERSION"-chrome.zip "$ARCHIVE"
+          unzip -tq "$ARCHIVE"
+          unzip -p "$ARCHIVE" manifest.json | jq -e --arg version "$VERSION" --arg api "$WXT_API_BASE_URL/*" \
+            '.version == $version and .host_permissions == [$api]'
+      - name: Publish version and update the extension download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          tag="extension-v$VERSION"
+          releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[] | select(.draft == false) | .tag_name')
+          latest=$(sed -n 's/^extension-v0\.1\.\([0-9]*\)$/\1/p' <<< "$releases" | sort -n | tail -1)
+          if (( ${latest:-0} > GITHUB_RUN_NUMBER )); then
+            echo "Skipping superseded release $tag"
+            exit 0
+          fi
+
+          guide="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/main/apps/extension/README.md#instalación-en-chrome"
+          notes="Descargá **$ARCHIVE** y seguí la [guía de instalación]($guide)."
+          if grep -Fxq "$tag" <<< "$releases"; then
+            gh release download "$tag" --pattern "$ARCHIVE" --clobber
+          else
+            gh release create "$tag" "$ARCHIVE" --target "$GITHUB_SHA" --latest=false \
+              --title "IOL Insights para Chrome · $VERSION" --notes "$notes"
+          fi
+
+          if grep -Fxq extension-latest <<< "$releases"; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/extension-latest" -f sha="$GITHUB_SHA" --silent
+            gh release upload extension-latest "$ARCHIVE" --clobber
+          else
+            gh release create extension-latest "$ARCHIVE" --target "$GITHUB_SHA" --prerelease \
+              --title 'IOL Insights para Chrome · Última versión' --notes "$notes"
+          fi

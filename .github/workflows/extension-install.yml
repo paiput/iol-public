@@ -1,0 +1,67 @@
+name: Deploy IOL Insights
+
+on:
+  workflow_run:
+    workflows: [Release IOL Insights]
+    branches: [main]
+    types: [completed]
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/extension-install.yml
+      - apps/extension-install/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  deploy:
+    concurrency: extension-install-production
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERCEL_PROJECT_ID: ${{ vars.INSIGHTS_VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+          sparse-checkout: apps/extension-install
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - name: Build from the verified GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh apps/extension-install/build.sh
+      - uses: vercel/authenticate-cli-action@1d60c0e74a487523ecfe0345df7d8045e187d70a
+        with:
+          team: ${{ vars.INSIGHTS_VERCEL_ORG_ID }}
+          audience: https://github.com/paiput
+      - name: Deploy only the public files
+        run: |
+          : "${VERCEL_PROJECT_ID:?Missing Insights project ID}"
+          cp -R apps/extension-install/dist "$RUNNER_TEMP/insights"
+          cd "$RUNNER_TEMP/insights"
+          pnpm dlx vercel@69.1.0 deploy --prod --yes
+      - name: Verify the public page and download
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/insights"
+          for attempt in {1..5}; do
+            if curl -fsSL --max-time 15 https://iol-insights.vercel.app/ | cmp - index.html &&
+              curl -fsSL --max-time 15 https://iol-insights.vercel.app/extension/iol-insights.zip | cmp - extension/iol-insights.zip; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo 'Production does not match the verified release' >&2
+          exit 1

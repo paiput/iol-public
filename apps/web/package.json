@@ -1,0 +1,29 @@
+{
+  "name": "@iol/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json && node --watch dist/index.js",
+    "start": "node dist/index.js",
+    "db:migrate": "pnpm run build && node dist/migrate.js",
+    "db:import-sqlite": "pnpm run build && node dist/import-sqlite.js",
+    "lint": "oxlint src public test",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --outDir build && node --test build/test/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@simplewebauthn/server": "^13.3.3",
+    "decimal.js": "^10.6.0",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.23.1",
+    "oxlint": "^1.97.0"
+  }
+}

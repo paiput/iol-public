@@ -1,0 +1,53 @@
+<dialog aria-labelledby="question" aria-describedby="notice">
+  <header>
+    <strong>Compra con gestos</strong>
+    <button id="close" aria-label="Cerrar" autofocus>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </header>
+  <main>
+    <section id="camera" aria-label="Cámara y gestos">
+      <div class="preview">
+        <video muted autoplay playsinline aria-label="Vista previa de tu cámara"></video>
+        <canvas aria-hidden="true"></canvas>
+        <span id="tracking" hidden></span>
+        <div class="status" role="status">
+          <span id="feedback"></span>
+          <button id="retry" hidden>Reintentar</button>
+        </div>
+        <progress value="0" max="1" aria-label="Duración del gesto"></progress>
+      </div>
+      <p class="small">El video se procesa en tu dispositivo. No se graba ni se envía.</p>
+      <ul>
+        <li id="one"><span aria-hidden="true">✋</span>Una palma hacia arriba <b id="small-step"></b></li>
+        <li id="two"><span aria-hidden="true">✋✋</span>Dos palmas hacia arriba <b id="large-step"></b></li>
+        <li id="down"><span class="down" aria-hidden="true">✋✋</span>Dos palmas hacia abajo <b id="decrement"></b></li>
+        <li><span aria-hidden="true">👍</span><span id="accept-guide"></span></li>
+        <li><span aria-hidden="true">👎</span>Cancelar</li>
+      </ul>
+    </section>
+    <section class="order">
+      <div id="step" class="eyebrow"></div>
+      <h1 id="question" aria-live="polite"></h1>
+      <p id="instrument"></p>
+      <div id="controls" role="group" aria-label="Cantidad">
+        <button id="minus" aria-label="Restar un lote">−</button>
+        <output id="quantity"></output>
+        <button id="plus" aria-label="Sumar un lote">+</button>
+      </div>
+      <p id="limits" class="small"></p>
+      <dl>
+        <div><dt id="basis"></dt><dd id="price"></dd></div>
+        <div><dt>Comisiones</dt><dd id="fees"></dd></div>
+        <div class="total"><dt>Total estimado</dt><dd id="total"></dd></div>
+      </dl>
+      <p id="warning" role="alert" hidden></p>
+      <p id="notice" class="small">Simulación · No se envían órdenes a IOL.</p>
+      <div class="actions">
+        <button id="accept" class="primary"></button>
+        <button id="edit" hidden>Modificar cantidad</button>
+        <button id="cancel">Cancelar</button>
+      </div>
+    </section>
+  </main>
+</dialog>

@@ -1,0 +1,24 @@
+[package]
+name = "iol-pet"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+anyhow = "1"
+gpui = { version = "=0.3.0", default-features = false, features = ["x11"] }
+gpui_platform = { version = "=0.3.0", features = ["x11", "runtime_shaders", "font-kit"] }
+raw-window-handle = { version = "0.6", features = ["std"] }
+rmcp = { version = "3", default-features = false, features = ["client", "transport-child-process"] }
+rust_decimal = { version = "1", default-features = false, features = ["std", "serde-with-str"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+jiff = { version = "1", features = ["serde"] }
+tokio = { version = "1", features = ["rt", "time", "sync", "macros"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+ksni = { version = "0.3", features = ["blocking"] }
+x11rb = { version = "0.13", features = ["shape", "extra-traits"] }
+
+[profile.dev]
+debug = 0
